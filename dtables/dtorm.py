@@ -17,9 +17,12 @@ class DTColumn(object):
 class ListingMeta(type):
     def __new__(meta, classname, bases, classDict):
         cls = type.__new__(meta, classname, bases, classDict)
-        cls.columns = sorted(inspect.getmembers(cls, lambda o: isinstance(o, DTColumn)), key=lambda i: i[1].creation_order)
+        cls.columns = sorted(
+            inspect.getmembers(cls, lambda o: isinstance(o, DTColumn)), key=lambda i: i[1].creation_order
+        )
         cls.nb_columns = len(cls.columns)
         return cls
+
 
 jsstr = repr
 
@@ -29,10 +32,10 @@ class DTableColumnHandlers:
         if col.title:
             title = col.title
         else:
-            if '__' in colname:
-                title = colname.split('__')[1].replace('_', ' ')
+            if "__" in colname:
+                title = colname.split("__")[1].replace("_", " ")
             else:
-                title = colname.replace('_', ' ')
+                title = colname.replace("_", " ")
         return jsstr(title)
 
     def name(colname, col):
@@ -45,10 +48,10 @@ class DTableColumnHandlers:
         return col.render(colname, col) if col.render else None
 
     def orderable(colname, col):
-        return 'true' if col.sortable is None else 'false'
+        return "true" if col.sortable is None else "false"
 
     def bVisible(colname, col):
-        return 'false' if col.hidden else None
+        return "false" if col.hidden else None
 
 
 # classmethods because we don't ever instantiate a live instance of the class. Good/bad?
@@ -64,8 +67,8 @@ class DTable(object):
         rowlist = list()
         for colname, col in self.columns:
             column_list = list()
-            if 'raw_column' in col.options:
-                rowlist.append(col.options['raw_column'])
+            if "raw_column" in col.options:
+                rowlist.append(col.options["raw_column"])
             else:
                 for name, method in DTableColumnHandlers.__dict__.iteritems():
                     if not callable(method):
@@ -73,8 +76,8 @@ class DTable(object):
                     value = method(colname, col)
                     if value:
                         column_list.append("\t%s: %s" % (name, value))
-                rowlist.append('{' + ",\n".join(column_list) + '}')
-        return '[' + ',\n'.join(rowlist) + ']'
+                rowlist.append("{" + ",\n".join(column_list) + "}")
+        return "[" + ",\n".join(rowlist) + "]"
 
     @classmethod
     def dt_fixed_columns(self):
@@ -89,7 +92,7 @@ class DTable(object):
     @classmethod
     def dt_order_info(self):
         sorder = [(ii, aa.sort_column[1]) for ii, (cr, aa) in enumerate(self.columns) if aa.sort_column]
-        return '[' + ', '.join("[%d, '%s']" % (ii[0], ii[1]) for ii in sorder) + ']'
+        return "[" + ", ".join("[%d, '%s']" % (ii[0], ii[1]) for ii in sorder) + "]"
 
     @classmethod
     def dt_map_columns(self, item):
@@ -101,12 +104,12 @@ class DTable(object):
                 value = item[colname]
                 rdata = col.mapper(value) if col.mapper else value
             except Exception as ee:
-                print "col name", colname, "not in ", item, "error", str(ee)
-                rdata = 'N/A'
+                print("col name", colname, "not in ", item, "error", str(ee))
+                rdata = "N/A"
                 continue
                 # from IPython import embed; embed()
 
-            ff[colname] = rdata if rdata is not None else ''
+            ff[colname] = rdata if rdata is not None else ""
         return ff
 
     @classmethod
@@ -114,11 +117,12 @@ class DTable(object):
         return item.id
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
+
     class UsersDTable(DTable):
-        id = DTColumn('Id')
-        email = DTColumn('Email')
-        first_name = DTColumn('First Name')
-        last_name = DTColumn('Last Name')
+        id = DTColumn("Id")
+        email = DTColumn("Email")
+        first_name = DTColumn("First Name")
+        last_name = DTColumn("Last Name")
 
     vs = UsersDTable()
