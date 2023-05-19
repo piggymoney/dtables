@@ -7,7 +7,7 @@ class OrderedDefaultdict(collections.OrderedDict):
             self.default_factory = None
         else:
             if not (args[0] is None or callable(args[0])):
-                raise TypeError('first argument must be callable or None')
+                raise TypeError("first argument must be callable or None")
             self.default_factory = args[0]
             args = args[1:]
         super(OrderedDefaultdict, self).__init__(*args, **kwargs)

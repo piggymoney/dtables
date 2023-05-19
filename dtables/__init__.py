@@ -1,2 +1,2 @@
-from funs import vhandler
-from dtorm import DTable, DTColumn
+from .dtorm import DTable, DTColumn
+from .funs import vhandler
