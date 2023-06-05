@@ -1,5 +1,7 @@
 import inspect
 
+import six
+
 
 class DTColumn(object):
     creation_counter = 0
@@ -55,9 +57,8 @@ class DTableColumnHandlers:
 
 
 # classmethods because we don't ever instantiate a live instance of the class. Good/bad?
+@six.add_metaclass(ListingMeta)
 class DTable(object):
-    __metaclass__ = ListingMeta
-
     @classmethod
     def dt_data_columns(self):
         return [colname for colname, col in self.columns if not col.calculated]
@@ -70,7 +71,7 @@ class DTable(object):
             if "raw_column" in col.options:
                 rowlist.append(col.options["raw_column"])
             else:
-                for name, method in DTableColumnHandlers.__dict__.iteritems():
+                for name, method in six.iteritems(DTableColumnHandlers.__dict__):
                     if not callable(method):
                         continue
                     value = method(colname, col)
