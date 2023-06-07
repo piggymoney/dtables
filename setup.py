@@ -2,7 +2,7 @@ from setuptools import setup
 
 setup(
     name="dtables",
-    version="0.2",
+    version="0.3",
     description="Python dtables mappper",
     url="https://github.com/mianos/dtables",
     author="Robbie Fowler",
